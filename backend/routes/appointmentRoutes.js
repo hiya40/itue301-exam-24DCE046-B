@@ -1,0 +1,10 @@
+const router = require('express').Router();
+const authGuard = require('../middleware/authGuard');
+const authorize = require('../middleware/authorize');
+const validateAppointment = require('../middleware/validateAppointment');
+const appointments = require('../controllers/appointmentController');
+router.post('/', authGuard, authorize('patient'), validateAppointment, appointments.createAppointment);
+router.get('/my', authGuard, authorize('patient'), appointments.myAppointments);
+router.patch('/:id/cancel', authGuard, authorize('patient'), appointments.cancelAppointment);
+router.patch('/:id/status', authGuard, authorize('doctor'), appointments.updateStatus);
+module.exports = router;
